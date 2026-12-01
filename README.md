@@ -28,6 +28,10 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/architecture-dark.svg"><img src="docs/assets/architecture/architecture-light.svg" alt="MOTIF 규칙 기반 자세 분석 · AI 역할 분리 아키텍처" width="920"/></picture>
 
+## 분석 파이프라인과 AI 역할 분리 경계
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/domain-pipeline-dark.png"><img src="docs/assets/architecture/domain-pipeline-light.png" alt="MOTIF 33관절 스쿼트 규칙 판정 180/180 및 Claude AI 해설 분리 파이프라인" width="960"/></picture>
+
 ## 주요 설계 결정과 트레이드오프
 
 ### 1. 비전 AI 대신 규칙 엔진(`SetAnalyzer`)에 측정 책임을 고정
