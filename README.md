@@ -6,9 +6,9 @@
 
 | 항목 | 내용 |
 |---|---|
-| 프로그램 | **MEDILUX × 잇타 × UMC 하프 해커톤** (1일 · 4인 팀 · 2026.11.14) |
-| 담당 역할 | 백엔드 API · 규칙 기반 스쿼트 분석(`SetAnalyzer`) · Claude AI JSON 계약 · 배포 |
-| 핵심 기술 | Java 21 · Spring Boot 3.5 · H2 · MediaPipe Pose Landmarker · Claude API |
+| 성과 | **MEDILUX × 잇타 × UMC 하프 해커톤** (1일 · 4인 팀 · 2026.11.14) |
+| 담당 | 백엔드 API · 규칙 기반 스쿼트 분석(`SetAnalyzer`) · Claude AI JSON 계약 · 배포 |
+| 기술 | Java 21 · Spring Boot 3.5 · H2 · MediaPipe Pose Landmarker · Claude API |
 
 ## 서비스 흐름과 API 매핑
 
@@ -24,7 +24,7 @@
 
 ## 시스템 구조
 
-영상은 브라우저에서만 처리해 관절 수치만 전송합니다. 서버에서는 **측정(결정적 규칙 엔진)**과 **설명(Claude API)**의 책임을 완전히 분리했습니다.
+영상은 브라우저에서만 처리해 관절 수치만 전송합니다. 서버에서는 <b>측정(결정적 규칙 엔진)</b>과 <b>설명(Claude API)</b>의 책임을 완전히 분리했습니다.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/architecture-dark.svg"><img src="docs/assets/architecture/architecture-light.svg" alt="MOTIF 규칙 기반 자세 분석 · AI 역할 분리 아키텍처" width="920"/></picture>
 
