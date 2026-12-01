@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 290" width="880" height="290" role="img"><title>브라우저 33관절 추적과 규칙 기반 스쿼트 반복 · 변화 시점 분석 흐름</title><desc>브라우저에서 MediaPipe Pose Landmarker로 관절 33개를 프레임당 약 10ms로 추적해 영상 없이 반복별 수치만 보내고, 서버 SetAnalyzer가 깊이 5%p 하락 또는 속도 30% 저하 시점을 찾는다.</desc>
+<style>
+  .box { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+  .hot { fill: #ffebe9; stroke: #cf222e; stroke-width: 2; }
+  .good { fill: #dafbe1; stroke: #1a7f37; stroke-width: 2; }
+  .accent { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.8; }
+  .panel { fill: none; stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .line { stroke: #57606a; stroke-width: 1.6; fill: none; }
+  .bad { stroke: #cf222e; stroke-width: 1.8; fill: none; }
+  .ok { stroke: #1a7f37; stroke-width: 1.8; fill: none; }
+  .blue { stroke: #0969da; stroke-width: 1.8; fill: none; }
+  .life { stroke: #8c959f; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  text { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #1f2328; }
+  .t { font-size: 14.5px; font-weight: 600; }
+  .s { font-size: 12px; fill: #57606a; }
+  .h { font-size: 13.5px; font-weight: 700; }
+  .m { font-size: 11.5px; fill: #57606a; font-family: ui-monospace, Menlo, monospace; }
+  .red { fill: #cf222e; } .green { fill: #1a7f37; } .bluet { fill: #0969da; }
+  .ah { fill: #57606a; } .ahbad { fill: #cf222e; } .ahok { fill: #1a7f37; } .ahb { fill: #0969da; }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahbad" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahok" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ablu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahb" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="accent" x="20" y="40" width="210" height="98" rx="8"/>
+<text class="t" x="125.0" y="65.5" text-anchor="middle">폰 브라우저 (영상 미전송)</text>
+<text class="s" x="125.0" y="84.5" text-anchor="middle">MediaPipe Pose Landmarker</text>
+<text class="s" x="125.0" y="103.5" text-anchor="middle">관절 33개 · 프레임당 ~10ms</text>
+<text class="s" x="125.0" y="122.5" text-anchor="middle">엉덩이 높이 비율로 반복 카운트</text>
+<rect class="good" x="290" y="40" width="265" height="98" rx="8"/>
+<text class="t" x="422.5" y="65.5" text-anchor="middle">Spring Boot · SetAnalyzer</text>
+<text class="s" x="422.5" y="84.5" text-anchor="middle">반복별 깊이 · 시간 · 상체 · 무릎 저장</text>
+<text class="s" x="422.5" y="103.5" text-anchor="middle">초반 2회 대비 깊이 5%p 하락 또는</text>
+<text class="s" x="422.5" y="122.5" text-anchor="middle">속도 30% 저하 첫 회차 탐지</text>
+<rect class="good" x="615" y="40" width="245" height="98" rx="8"/>
+<text class="t" x="737.5" y="65.5" text-anchor="middle">공개 데이터셋 검증</text>
+<text class="s" x="737.5" y="84.5" text-anchor="middle">20명 · 영상 36개 관절 좌표</text>
+<text class="t green" x="737.5" y="103.5" text-anchor="middle">180회 중 180회 일치</text>
+<text class="s" x="737.5" y="122.5" text-anchor="middle">현장 촬영 2영상 저장 · 반영 확인</text>
+<path class="blue" d="M230 89L288 89" marker-end="url(#ablu)"/>
+<path class="ok" d="M555 89L613 89" marker-end="url(#ao)"/>
+<rect class="panel" x="20" y="168" width="840" height="98" rx="10"/>
+<text class="h" x="34" y="192" text-anchor="start">인바디 · 문진 · 카메라 통합 흐름</text>
+<rect class="box" x="42" y="204" width="175" height="44" rx="8"/>
+<text class="t" x="129.5" y="231.0" text-anchor="middle">1. 인바디 · 좌우 차이</text>
+<rect class="box" x="252" y="204" width="160" height="44" rx="8"/>
+<text class="t" x="332.0" y="231.0" text-anchor="middle">2. 생활 습관 문진</text>
+<rect class="accent" x="447" y="204" width="185" height="44" rx="8"/>
+<text class="t" x="539.5" y="231.0" text-anchor="middle">3. 확인 영역 몸 그림</text>
+<rect class="good" x="667" y="204" width="171" height="44" rx="8"/>
+<text class="t" x="752.5" y="231.0" text-anchor="middle">4~5. 스쿼트 · 리포트</text>
+<path class="line" d="M217 226L250 226" marker-end="url(#a)"/>
+<path class="line" d="M412 226L445 226" marker-end="url(#a)"/>
+<path class="line" d="M632 226L665 226" marker-end="url(#a)"/>
+</svg>

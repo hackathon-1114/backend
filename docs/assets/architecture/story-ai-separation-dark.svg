@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img"><title>스쿼트 측정은 규칙 엔진이 맡고 AI는 계산된 수치 설명과 보완 운동만 맡도록 분리한 구조</title><desc>비전 모델에 영상을 직접 보내 자세를 판정하지 않고, 규칙으로 계산한 반복별 수치만 Claude API에 전달해 문장 설명과 보완 운동 제안을 분리한다.</desc>
+<style>
+  .box { fill: #161b22; stroke: #8b949e; stroke-width: 1.5; }
+  .hot { fill: #3d1214; stroke: #ff7b72; stroke-width: 2; }
+  .good { fill: #12261e; stroke: #3fb950; stroke-width: 2; }
+  .accent { fill: #122138; stroke: #58a6ff; stroke-width: 1.8; }
+  .panel { fill: none; stroke: #3d444d; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .line { stroke: #8b949e; stroke-width: 1.6; fill: none; }
+  .bad { stroke: #ff7b72; stroke-width: 1.8; fill: none; }
+  .ok { stroke: #3fb950; stroke-width: 1.8; fill: none; }
+  .blue { stroke: #58a6ff; stroke-width: 1.8; fill: none; }
+  .life { stroke: #6e7681; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  text { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; fill: #e6edf3; }
+  .t { font-size: 14.5px; font-weight: 600; }
+  .s { font-size: 12px; fill: #9198a1; }
+  .h { font-size: 13.5px; font-weight: 700; }
+  .m { font-size: 11.5px; fill: #9198a1; font-family: ui-monospace, Menlo, monospace; }
+  .red { fill: #ff7b72; } .green { fill: #3fb950; } .bluet { fill: #58a6ff; }
+  .ah { fill: #8b949e; } .ahbad { fill: #ff7b72; } .ahok { fill: #3fb950; } .ahb { fill: #58a6ff; }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahbad" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahok" d="M0 0L10 5L0 10z"/></marker>
+  <marker id="ablu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahb" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="panel" x="20" y="18" width="840" height="108" rx="10"/>
+<text class="h red" x="34" y="42" text-anchor="start">채택하지 않은 방식 — 비전 AI에 영상을 직접 보내 자세 판정</text>
+<rect class="box" x="45" y="56" width="220" height="52" rx="8"/>
+<text class="t" x="155.0" y="77.5" text-anchor="middle">스쿼트 영상 원본 전송</text>
+<text class="s" x="155.0" y="96.5" text-anchor="middle">프라이버시 · 대역폭 부담</text>
+<rect class="hot" x="325" y="56" width="235" height="52" rx="8"/>
+<text class="t" x="442.5" y="77.5" text-anchor="middle">비전 모델 자세 판정</text>
+<text class="s" x="442.5" y="96.5" text-anchor="middle">운동 자세 정확도 낮음 (연구 근거)</text>
+<rect class="hot" x="620" y="56" width="215" height="52" rx="8"/>
+<text class="t" x="727.5" y="77.5" text-anchor="middle">재현 불가 · 오판 위험</text>
+<text class="s" x="727.5" y="96.5" text-anchor="middle">횟수 · 변화 시점 신뢰 불가</text>
+<path class="bad" d="M265 82L323 82" marker-end="url(#ab)"/>
+<path class="bad" d="M560 82L618 82" marker-end="url(#ab)"/>
+<rect class="panel" x="20" y="146" width="840" height="114" rx="10"/>
+<text class="h green" x="34" y="170" text-anchor="start">채택한 방식 — 규칙으로 측정 · AI(Claude)는 수치 해석과 보완 운동만 담당</text>
+<rect class="good" x="45" y="186" width="220" height="56" rx="8"/>
+<text class="t" x="155.0" y="209.5" text-anchor="middle">규칙 엔진 (SetAnalyzer)</text>
+<text class="s" x="155.0" y="228.5" text-anchor="middle">횟수 · 깊이 · 속도 · 변화 회차 계산</text>
+<rect class="accent" x="325" y="186" width="235" height="56" rx="8"/>
+<text class="t" x="442.5" y="200.0" text-anchor="middle">Claude API (설명 전용)</text>
+<text class="s" x="442.5" y="219.0" text-anchor="middle">계산된 통계 JSON만 입력</text>
+<text class="s" x="442.5" y="238.0" text-anchor="middle">보완 운동 · 코칭 문장 생성</text>
+<rect class="good" x="620" y="186" width="215" height="56" rx="8"/>
+<text class="t" x="727.5" y="209.5" text-anchor="middle">정확도 + 이해도 확보</text>
+<text class="s" x="727.5" y="228.5" text-anchor="middle">API 키 없어도 측정 · 저장 정상 동작</text>
+<path class="ok" d="M265 214L323 214" marker-end="url(#ao)"/>
+<path class="ok" d="M560 214L618 214" marker-end="url(#ao)"/>
+</svg>
