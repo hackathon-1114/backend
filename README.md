@@ -14,13 +14,24 @@
 
 카메라로 스쿼트 세트를 따라가며 반복이 쌓일 때 깊이와 속도가 어느 회차부터 무너지는지 찾아내고, 인바디 · 생활 습관 문진과 묶어 확인할 부위와 보완 운동을 제안합니다.
 
-| 단계 | 화면 기능 | 연결 API (응답 형식 `{ success, code, message, data }`) |
-|---|---|---|
-| **1. 인바디** | 결과지 사진 · 직접 입력 · 좌우 근육량 차이 계산 | `POST /api/inbody` · `GET /api/inbody` |
-| **2. 문진** | 앉아 있는 시간 · 불편 부위 · 생활 습관 입력 | `POST /api/surveys` · `GET /api/surveys/latest` |
-| **3. 확인 영역** | 인바디 + 문진 결합 확인 부위 분석 | `POST /api/body-alerts/analyze` · `GET /api/body-alerts/latest` |
-| **4. 카메라 측정** | 33관절 좌표 기반 스쿼트 횟수 · 깊이 · 속도 저장 | `POST /api/sets` · `GET /api/sets` |
-| **5. AI 코칭** | 계산된 세트 수치 해설 · 보완 운동 · 누적 패턴 분석 | `POST /api/sets/{id}/feedback` · `POST /api/insights/analyze` · `GET /api/overview` |
+<table>
+  <tr>
+    <td align="center" width="33%" valign="middle">
+      <img src="docs/assets/screens/squat-tracking-demo.gif" alt="MOTIF 33관절 스쿼트 카메라 추적 실시간 카운트와 깊이 측정 시연" width="230" /><br/>
+      <sub><b>실시간 33관절 스쿼트 추적</b><br/>관절 오버레이 · 카운트 · 깊이 % · 실시간 그래프</sub>
+    </td>
+    <td valign="middle" width="67%">
+      <b>5단계 서비스 흐름과 연결 API</b> <sub>(공통 응답 <code>{ success, code, message, data }</code>)</sub><br/><br/>
+      <ul>
+        <li><b>1. 인바디</b>: 결과지 사진 · 직접 입력 · 좌우 근육량 차이 계산 (<code>POST/GET /api/inbody</code>)</li>
+        <li><b>2. 문진</b>: 앉아 있는 시간 · 불편 부위 · 생활 습관 입력 (<code>POST /api/surveys</code> · <code>GET /latest</code>)</li>
+        <li><b>3. 확인 영역</b>: 인바디 + 문진 결합 확인 부위 분석 (<code>POST /api/body-alerts/analyze</code>)</li>
+        <li><b>4. 카메라 측정</b>: 브라우저 33관절 좌표 기반 횟수 · 깊이 · 속도 저장 (<code>POST/GET /api/sets</code>)</li>
+        <li><b>5. AI 코칭</b>: 계산된 세트 수치 해설 · 보완 운동 · 누적 패턴 분석 (<code>/api/sets/{id}/feedback</code> · <code>/api/insights/analyze</code> · <code>/api/overview</code>)</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ## 시스템 구조
 
@@ -36,13 +47,13 @@
 
 ### 1. 비전 AI 대신 규칙 엔진(`SetAnalyzer`)에 측정 책임을 고정
 
-- **왜 이렇게 정했나**: 비전 모델에 운동 영상을 직접 주고 횟수나 피로 시점을 판정하게 하면 같은 영상에서도 횟수가 흔들리고 정확도가 떨어집니다([`docs/verification.md`](docs/verification.md)).
-- **선택**: 브라우저 MediaPipe 33관절 좌표(M4 Mac · Chrome 기준 프레임당 약 10ms · 영상 미전송)에서 반복별 깊이 · 시간 · 상체 기울기 · 무릎 간격을 추출하고, `SetAnalyzer`가 초반 2회 대비 깊이 5%p 하락 또는 속도 30% 저하 첫 회차를 결정적으로 찾습니다.
+- **배경**: 비전 모델에 운동 영상을 직접 주고 횟수나 피로 시점을 판정하게 하면 같은 영상에서도 횟수가 흔들리고 정확도가 떨어집니다([`docs/verification.md`](docs/verification.md)).
+- **설계**: 브라우저 MediaPipe 33관절 좌표(M4 Mac · Chrome 기준 프레임당 약 10ms · 영상 미전송)에서 반복별 깊이 · 시간 · 상체 기울기 · 무릎 간격을 추출하고, `SetAnalyzer`가 초반 2회 대비 깊이 5%p 하락 또는 속도 30% 저하 첫 회차를 결정적으로 찾습니다.
 - **검증**: 공개 스쿼트 데이터셋(20명 · 36영상)에서 **180회 중 180회 일치**를 확인했고(`tools/verify`), 해커톤 현장 촬영 영상 2개(측면 4회 · 정면 3회)도 배포 서버에서 저장 · 결과 반영까지 확인했습니다.
 
 ### 2. AI 실패 격리 & JSON 스키마 계약
 
-- **선택**: Claude API는 계산이 끝난 통계 수치만 받아 코칭 문장과 보완 운동을 구조화된 JSON으로 생성합니다. `ANTHROPIC_API_KEY`가 없거나 외부 호출이 지연돼도 세트 측정 · 통계 저장은 독립적으로 동작합니다.
+- **설계**: Claude API는 계산이 끝난 통계 수치만 받아 코칭 문장과 보완 운동을 구조화된 JSON으로 생성합니다. `ANTHROPIC_API_KEY`가 없거나 외부 호출이 지연돼도 세트 측정 · 통계 저장은 독립적으로 동작합니다.
 
 ## 코드 읽기 지도 (Start Here)
 
