@@ -37,11 +37,21 @@
 
 영상은 브라우저에서만 처리해 관절 수치만 전송합니다. 서버에서는 <b>측정(결정적 규칙 엔진)</b>과 <b>설명(Claude API)</b>의 책임을 완전히 분리했습니다.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/architecture-dark.svg"><img src="docs/assets/architecture/architecture-light.svg" alt="MOTIF 규칙 기반 자세 분석 · AI 역할 분리 아키텍처" width="920"/></picture>
+```mermaid
+flowchart LR
+  Browser["브라우저 MediaPipe<br/>33관절 좌표 추출 · 영상 미전송"] -->|관절 수치 JSON| API["Spring Boot 백엔드<br/>SetAnalyzer 규칙 엔진"]
+  API -->|결정적 측정 저장| DB["PostgreSQL<br/>세트 · 반복별 깊이/속도 기록"]
+  API -.->|비동기 해설 요청 · 실패 격리| Claude["Claude API<br/>JSON 스키마 코칭 해설"]
+```
 
 ## 분석 파이프라인과 AI 역할 분리 경계
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/domain-pipeline-dark.png"><img src="docs/assets/architecture/domain-pipeline-light.png" alt="MOTIF 33관절 스쿼트 규칙 판정 180/180 및 Claude AI 해설 분리 파이프라인" width="960"/></picture>
+```mermaid
+flowchart LR
+  Pose["33관절 프레임<br/>약 10ms/프레임"] --> Metric["반복별 지표 계산<br/>깊이 · 시간 · 상체 기울기 · 무릎 간격"]
+  Metric --> Rule["SetAnalyzer 규칙 판정<br/>초반 2회 대비 깊이 -5%p / 속도 -30%<br/>(공개셋 180/180 일치)"]
+  Rule -->|확정 수치만 전달| AI["Claude AI 해설<br/>보완 운동 · 누적 패턴 요약"]
+```
 
 ## 주요 설계 결정과 트레이드오프
 
